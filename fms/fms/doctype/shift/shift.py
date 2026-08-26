@@ -1,7 +1,9 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import now_datetime, today, getdate
+from frappe.utils import now_datetime, today, getdate, flt
+
+BALANCE_TOLERANCE = 1e-7
 
 
 class Shift(Document):
@@ -13,6 +15,7 @@ class Shift(Document):
 
     def before_submit(self):
         self._calculate_attendant_totals()
+        self._gate_attendant_balances()
 
     def on_submit(self):
         self.closed_by = frappe.session.user
@@ -42,7 +45,6 @@ class Shift(Document):
         if not frappe.db.exists("Company", self.company):
             frappe.throw(_("Company {0} does not exist").format(self.company))
 
-        # Station Manager can only edit their own company
         if frappe.session.user != "Administrator":
             user_company = frappe.db.get_value("User Permission",
                 {"user": frappe.session.user, "allow": "Company"},
@@ -55,6 +57,24 @@ class Shift(Document):
         if self.shift_status == "Ready to Close" and not self.attendants:
             frappe.throw(_("Attendants table is mandatory when Shift Status is 'Ready to Close'"))
 
+    def _gate_attendant_balances(self):
+        from fms.fms.doctype.attendant_variance_log.attendant_variance_log import get_attendant_balance
+        errors = []
+        for row in self.attendants:
+            balance = get_attendant_balance(self.name, row.attendant)
+            if abs(flt(balance)) > BALANCE_TOLERANCE:
+                name = frappe.db.get_value("Employee", row.attendant, "employee_name") or row.attendant
+                errors.append(
+                    _("Attendant {0} balance {1} KES. Go to Attendant Variance Log and resolve.").format(
+                        name, round(balance, 4)
+                    )
+                )
+        if errors:
+            frappe.throw(
+                "<br>".join(["<b>CANNOT CLOSE:</b>"] + errors),
+                title=_("Unreconciled Attendant Balances")
+            )
+
     def _calculate_attendant_totals(self):
         for row in self.attendants:
             result = frappe.db.sql("""
@@ -62,10 +82,10 @@ class Shift(Document):
                     SUM(debit) as total_debit,
                     SUM(credit) as total_credit
                 FROM `tabAttendant Variance Log`
-                WHERE attendant = %s AND shift = %s
+                WHERE attendant = %s AND shift_reference = %s AND docstatus = 1
             """, (row.attendant, self.name), as_dict=True)
 
             if result and result[0]:
-                row.total_debit = result[0].total_debit or 0
-                row.total_credit = result[0].total_credit or 0
-                row.balance = (row.opening_float or 0) + (row.total_credit or 0) - (row.total_debit or 0)
+                row.total_debit = flt(result[0].total_debit)
+                row.total_credit = flt(result[0].total_credit)
+                row.balance = flt(row.opening_float) + flt(row.total_credit) - flt(row.total_debit)

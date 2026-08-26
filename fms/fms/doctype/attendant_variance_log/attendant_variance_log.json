@@ -1,0 +1,166 @@
+{
+ "actions": [],
+ "autoname": "format:AVL-{shift_reference}-{attendant}-{#####}",
+ "creation": "2026-08-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shift_reference",
+  "attendant",
+  "company",
+  "col_break_1",
+  "reason",
+  "status",
+  "submitted_by",
+  "submitted_at",
+  "section_amounts",
+  "debit",
+  "credit",
+  "running_balance",
+  "reference",
+  "section_details",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_reference",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shift Reference",
+   "options": "Shift",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "attendant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Attendant",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Reason",
+   "options": "Meter Sales - Fuel\nMeter Sales - Lubricants\nInvoices - Credit\nM-Pesa Withdrawal\nCash Drop - To Safe\nAttendant Pays\nSupervisor Adjustment\nSystem Posting\nOverage\nShortage\nOpening Float\nClosing Float\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Recorded",
+   "default": "Recorded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "label": "Submitted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_amounts",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "debit",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Debit",
+   "default": "0"
+  },
+  {
+   "fieldname": "credit",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Credit",
+   "default": "0"
+  },
+  {
+   "fieldname": "running_balance",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Running Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Link",
+   "label": "Journal Entry Reference",
+   "options": "Journal Entry"
+  },
+  {
+   "fieldname": "section_details",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FMS",
+ "name": "Attendant Variance Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Station Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "title_field": "reason"
+}

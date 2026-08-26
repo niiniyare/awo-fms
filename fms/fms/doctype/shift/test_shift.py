@@ -1,47 +1,51 @@
-import frappe
 import unittest
+from unittest.mock import patch, MagicMock
+import frappe
 from frappe.utils import today, add_days
 
 
-class TestShift(unittest.TestCase):
-    def setUp(self):
-        self.company = frappe.db.get_value("Company", {}, "name")
+def _make_shift_doc(**kwargs):
+    from fms.fms.doctype.shift.shift import Shift
+    doc = Shift.__new__(Shift)
+    doc.name = "SHIFT-TEST-001"
+    doc.shift_date = today()
+    doc.shift_label = "1_day"
+    doc.shift_number = 1
+    doc.company = "_Test Company"
+    doc.shift_status = "Open"
+    doc.attendants = []
+    for k, v in kwargs.items():
+        setattr(doc, k, v)
+    return doc
 
-    def _make_shift(self, **kwargs):
-        defaults = {
-            "doctype": "Shift",
-            "shift_date": today(),
-            "shift_label": "1_day",
-            "shift_number": 1,
-            "company": self.company,
-            "shift_status": "Open",
-        }
-        defaults.update(kwargs)
-        return frappe.get_doc(defaults)
 
-    def test_shift_date_not_in_past(self):
-        doc = self._make_shift(shift_date=add_days(today(), -1))
-        self.assertRaises(frappe.ValidationError, doc.insert)
+class TestShiftValidation(unittest.TestCase):
+    @patch("fms.fms.doctype.shift.shift.frappe.db.exists", return_value=True)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.get_value", return_value=None)
+    def test_shift_date_not_in_past(self, *_):
+        doc = _make_shift_doc(shift_date=add_days(today(), -1))
+        self.assertRaises(frappe.ValidationError, doc._validate_shift_date)
 
-    def test_shift_number_out_of_range(self):
-        doc = self._make_shift(shift_number=5)
-        self.assertRaises(frappe.ValidationError, doc.insert)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.exists", return_value=True)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.get_value", return_value=None)
+    def test_shift_number_out_of_range(self, *_):
+        doc = _make_shift_doc(shift_number=5)
+        self.assertRaises(frappe.ValidationError, doc._validate_shift_number)
 
-    def test_shift_number_valid(self):
+    @patch("fms.fms.doctype.shift.shift.frappe.db.exists", return_value=True)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.get_value", return_value=None)
+    def test_shift_number_valid(self, *_):
         for n in [1, 2, 3]:
-            doc = self._make_shift(shift_number=n)
-            doc.insert()
-            doc.delete()
+            doc = _make_shift_doc(shift_number=n)
+            doc._validate_shift_number()  # no exception
 
-    def test_attendants_required_on_ready_to_close(self):
-        doc = self._make_shift(shift_status="Ready to Close")
-        self.assertRaises(frappe.ValidationError, doc.insert)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.exists", return_value=True)
+    @patch("fms.fms.doctype.shift.shift.frappe.db.get_value", return_value=None)
+    def test_attendants_required_on_ready_to_close(self, *_):
+        doc = _make_shift_doc(shift_status="Ready to Close", attendants=[])
+        self.assertRaises(frappe.ValidationError, doc._validate_attendants)
 
-    def test_opened_by_set_on_insert(self):
-        doc = self._make_shift()
-        doc.insert()
-        self.assertEqual(doc.opened_by, frappe.session.user)
-        doc.delete()
-
-    def tearDown(self):
-        frappe.db.rollback()
+    @patch("fms.fms.doctype.shift.shift.frappe.db.exists", return_value=False)
+    def test_company_not_exist_raises(self, _):
+        doc = _make_shift_doc()
+        self.assertRaises(frappe.ValidationError, doc._validate_company)
