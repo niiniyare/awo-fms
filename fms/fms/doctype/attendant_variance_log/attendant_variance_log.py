@@ -9,6 +9,9 @@ BALANCE_TOLERANCE = 1e-7
 
 class AttendantVarianceLog(Document):
     def validate(self):
+        from fms.fms.rbac.access import check_user_access
+        if self.company:
+            check_user_access(frappe.session.user, self.company, "Attendant Variance Log", "write")
         if flt(self.debit) < 0:
             frappe.throw(_("Debit cannot be negative"))
         if flt(self.credit) < 0:

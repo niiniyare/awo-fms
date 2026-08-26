@@ -8,6 +8,8 @@ BALANCE_TOLERANCE = 1e-7
 
 class Shift(Document):
     def validate(self):
+        from fms.fms.rbac.access import check_user_access
+        check_user_access(frappe.session.user, self.company, "Shift", "write")
         self._validate_shift_date()
         self._validate_shift_number()
         self._validate_company()
