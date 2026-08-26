@@ -1,0 +1,42 @@
+{
+ "charts": [],
+ "content": "[]",
+ "creation": "2026-08-26 00:00:00",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "is_hidden": 0,
+ "label": "FMS",
+ "links": [
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shift",
+   "link_count": 0,
+   "link_to": "Shift",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-08-26 00:00:00",
+ "modified_by": "Administrator",
+ "module": "FMS",
+ "name": "FMS",
+ "owner": "Administrator",
+ "public": 1,
+ "roles": [],
+ "sequence_id": 1,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Shift",
+   "link_to": "Shift",
+   "type": "DocType"
+  }
+ ],
+ "title": "FMS"
+}
