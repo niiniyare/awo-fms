@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "autoname": "format:SHIFT-{shift_date}-{shift_number}-{company}",
+ "creation": "2026-08-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shift_date",
+  "shift_label",
+  "shift_number",
+  "company",
+  "shift_status",
+  "col_break_1",
+  "opened_by",
+  "opened_at",
+  "closed_by",
+  "closed_at",
+  "shift_batch_number",
+  "section_attendants",
+  "attendants",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Shift Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "shift_label",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shift Label",
+   "options": "1_day\n2_evening\n3_night"
+  },
+  {
+   "fieldname": "shift_number",
+   "fieldtype": "Int",
+   "label": "Shift Number"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "shift_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shift Status",
+   "options": "Open\nActive\nReady to Close\nClosed\nDispute"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opened_by",
+   "fieldtype": "Link",
+   "label": "Opened By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "opened_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Opened At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_by",
+   "fieldtype": "Link",
+   "label": "Closed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Closed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_batch_number",
+   "fieldtype": "Data",
+   "label": "Shift Batch Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_attendants",
+   "fieldtype": "Section Break",
+   "label": "Attendants"
+  },
+  {
+   "fieldname": "attendants",
+   "fieldtype": "Table",
+   "label": "Attendants",
+   "options": "Shift Attendant"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FMS",
+ "name": "Shift",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Station Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "shift_date",
+ "sort_order": "DESC",
+ "title_field": "shift_label"
+}
