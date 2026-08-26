@@ -1,0 +1,174 @@
+/* ── FMS Station Dashboard ── */
+
+.fms-dashboard {
+  padding: 16px;
+  max-width: 1200px;
+  transition: opacity 0.3s ease;
+}
+
+.fms-dashboard.fms-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Sections */
+.fms-section {
+  margin-bottom: 24px;
+}
+
+/* Status bar */
+.fms-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--card-bg, #fff);
+  box-shadow: var(--card-shadow, 0 1px 4px rgba(0,0,0,.08));
+}
+
+.fms-status-meta {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Badges */
+.fms-badge {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-block;
+}
+.fms-badge-green  { background: #d4f5e2; color: #0d6832; }
+.fms-badge-blue   { background: #d0e8ff; color: #0a50a1; }
+.fms-badge-yellow { background: #fff3cd; color: #856404; }
+.fms-badge-red    { background: #fde8e8; color: #9b1c1c; }
+.fms-badge-grey   { background: #f0f0f0; color: #555; }
+
+/* Quick action buttons */
+.fms-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fms-btn {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Metric cards */
+.fms-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.fms-card {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: var(--card-shadow, 0 1px 4px rgba(0,0,0,.08));
+  min-height: 100px;
+}
+
+.fms-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 8px;
+}
+
+.fms-card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--heading-color, #1f272e);
+  line-height: 1.2;
+}
+
+.fms-card-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fms-product-row { display: block; }
+
+/* Inventory */
+.fms-inv-row { font-size: 13px; margin-bottom: 4px; }
+.fms-inv-green  { color: #0d6832; }
+.fms-inv-yellow { color: #856404; }
+.fms-inv-red    { color: #9b1c1c; font-weight: 700; }
+
+/* Charts */
+.fms-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.fms-chart-card {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--card-shadow, 0 1px 4px rgba(0,0,0,.08));
+}
+
+.fms-chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--heading-color, #1f272e);
+}
+
+.fms-chart-container { min-height: 200px; }
+
+/* Leaderboard */
+.fms-leaderboard { font-size: 14px; }
+.fms-leaderboard thead th { font-weight: 700; }
+
+/* Footer */
+.fms-footer {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+  padding-top: 8px;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .fms-metrics-grid { grid-template-columns: 1fr; }
+  .fms-charts-grid  { grid-template-columns: 1fr; }
+  .fms-status-bar   { flex-direction: column; align-items: flex-start; }
+  .fms-card-value   { font-size: 22px; }
+  .fms-actions      { flex-direction: column; }
+  .fms-btn          { width: 100%; text-align: center; }
+  body, .fms-dashboard { font-size: 16px !important; }
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  .fms-card, .fms-chart-card, .fms-status-bar {
+    background: #1e2531;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  }
+  .fms-card-value { color: #e8ecf0; }
+  .fms-badge-green  { background: #1a4731; color: #6ee7a0; }
+  .fms-badge-blue   { background: #1a3355; color: #7bc3ff; }
+  .fms-badge-yellow { background: #3d2e00; color: #ffd166; }
+  .fms-badge-red    { background: #3d1212; color: #ff8f8f; }
+}

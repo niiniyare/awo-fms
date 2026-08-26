@@ -31,10 +31,23 @@
  "sequence_id": 1,
  "shortcuts": [
   {
+   "color": "Green",
+   "label": "Station Dashboard",
+   "link_to": "station-dashboard",
+   "type": "Page"
+  },
+  {
    "color": "Blue",
    "doc_view": "List",
    "label": "Shift",
    "link_to": "Shift",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Attendant Variance Log",
+   "link_to": "Attendant Variance Log",
    "type": "DocType"
   }
  ],

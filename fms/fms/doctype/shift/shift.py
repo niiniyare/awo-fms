@@ -27,7 +27,9 @@ class Shift(Document):
         self.db_set("closed_at", self.closed_at)
         self.db_set("shift_status", "Closed")
         from fms.fms.gl_posting.shift_gl import enqueue_shift_gl_posting
+        from fms.fms.api.dashboard import invalidate_dashboard_cache
         enqueue_shift_gl_posting(self.name)
+        invalidate_dashboard_cache(self.company)
 
     def before_insert(self):
         self.opened_by = frappe.session.user
